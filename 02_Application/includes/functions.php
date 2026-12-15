@@ -91,6 +91,12 @@ function exiger_admin(): void
     }
 }
 
+// Nombre de comptes de connexion : 0 tant que le premier compte n'a pas été créé
+function nombre_utilisateurs(): int
+{
+    return (int) db()->query('SELECT COUNT(*) FROM utilisateur')->fetchColumn();
+}
+
 // ---------- Validation ----------
 
 function date_valide(string $date, string $format = 'Y-m-d'): bool

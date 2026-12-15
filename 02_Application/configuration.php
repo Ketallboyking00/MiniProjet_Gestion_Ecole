@@ -74,6 +74,7 @@ if ($etab === null) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Configuration — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/app.js" defer></script>
 </head>
 <body class="page-assistant">
 <header class="assistant-entete">

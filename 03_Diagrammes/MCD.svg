@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1190" viewBox="0 0 1600 1190">
-<rect x="0" y="0" width="1600" height="1190" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950">
+<rect x="0" y="0" width="1600" height="950" fill="#ffffff"/>
 <text x="40" y="42" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="start">MCD — Gestion d'une école</text>
 <text x="40" y="64" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#64748b" font-weight="normal" text-anchor="start">Modèle conceptuel de données (méthode Merise)</text>
 <g transform="translate(0,40)">
@@ -103,39 +103,5 @@
 <line x1="1090" y1="590" x2="1150" y2="590" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
 <text x="936" y="580" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
 <text x="1096" y="580" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
-<rect x="40" y="910" width="560" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="56" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Légende</text>
-<rect x="56" y="946" width="54" height="22" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
-<path d="M61,946 h44 a5,5 0 0 1 5,5 v5 h-54 v-5 a5,5 0 0 1 5,-5 z" fill="#1d4ed8"/>
-<text x="120" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Entité</text>
-<rect x="190" y="946" width="44" height="22" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-<text x="242" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Association</text>
-<text x="340" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#9a3412" font-weight="bold" text-anchor="start">(x,y)</text>
-<text x="380" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Cardinalité</text>
-<text x="56" y="992" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">id_… souligné : identifiant de l'entité</text>
-<text x="56" y="1014" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Aucune association n'est porteuse de données : toutes les</text>
-<text x="56" y="1031" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">propriétés appartiennent aux entités.</text>
-<text x="56" y="1053" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">ENSEIGNER est une association [n,n] : elle devient la table</text>
-<text x="56" y="1070" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">ENSEIGNER (#id_enseignant, #id_matiere) dans le MLD.</text>
-<text x="56" y="1091" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RATTACHER (1,1)–(0,n) devient la clé étrangère #id_niveau dans CLASSE.</text>
-<text x="56" y="1108" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">UTILISATEUR et ETABLISSEMENT : tables techniques, hors MCD.</text>
-<rect x="630" y="910" width="520" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="646" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Notes de lecture</text>
-<text x="646" y="958" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">TITULAIRE : un enseignant peut être titulaire de plusieurs classes (0,n) ;</text>
-<text x="646" y="975" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">une classe a au plus un titulaire, facultatif (0,1).</text>
-<text x="646" y="998" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RATTACHER : une classe appartient à un seul niveau (1,1) ; un niveau</text>
-<text x="646" y="1015" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">regroupe 0 à n classes (0,n).</text>
-<text x="646" y="1038" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">APPARTENIR : un élève appartient à une seule classe (1,1) ; une classe</text>
-<text x="646" y="1055" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">accueille 0 à n élèves, dans la limite de sa capacité.</text>
-<text x="646" y="1078" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RECEVOIR, CONCERNER, PAYER : une note et un paiement concernent</text>
-<text x="646" y="1095" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">exactement un élève ; une note porte sur une seule matière.</text>
-<rect x="1170" y="910" width="390" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="1186" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Paramétrage (hors MCD)</text>
-<text x="1186" y="958" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">La table ETABLISSEMENT (une seule ligne) fixe le nom,</text>
-<text x="1186" y="975" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">le type (primaire, collège, lycée, collège &amp; lycée,</text>
-<text x="1186" y="992" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">université), l'année et le barème (10 ou 20).</text>
-<text x="1186" y="1015" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Le cycle de chaque niveau (colonne cycle) est l'un de :</text>
-<text x="1186" y="1032" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">primaire, collège, lycée, université.</text>
-<text x="1186" y="1055" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Aucune clé étrangère : table de paramétrage de l'application.</text>
 </g>
 </svg>

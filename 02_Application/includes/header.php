@@ -23,6 +23,7 @@ $groupes_nav = [
 if (est_admin()) {
     $groupes_nav['Système'] = [
         ['cle' => 'configuration', 'libelle' => 'Configuration', 'fichier' => 'configuration.php', 'icone' => 'parametres'],
+        ['cle' => 'utilisateurs',  'libelle' => 'Utilisateurs',  'fichier' => 'utilisateurs.php',  'icone' => 'utilisateurs'],
     ];
 }
 ?><!DOCTYPE html>
@@ -32,6 +33,7 @@ if (est_admin()) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titre_page) ?> — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/app.js" defer></script>
 </head>
 <body>
 <div class="application">

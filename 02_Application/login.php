@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/app.js" defer></script>
 </head>
 <body class="page-connexion">
     <main class="carte-connexion">
@@ -83,12 +84,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit" class="bouton bouton-primaire"><?= icone('cadenas', 17) ?> Se connecter</button>
             </form>
 
-            <div class="connexion-demo">
-                Comptes de démonstration : <code>admin</code> / <code>admin123</code> (administrateur) ·
-                <code>agent</code> / <code>agent123</code> (agent de scolarité).
-            </div>
-
-            <p class="connexion-pied">Mini-projet — Base de données, SQL et structures de données</p>
+            <?php if (nombre_utilisateurs() === 0): ?>
+                <div class="connexion-premiere">
+                    <p><strong>Première utilisation ?</strong> Aucun compte n'existe encore sur cette installation.</p>
+                    <a href="inscription.php" class="bouton bouton-secondaire"><?= icone('plus', 15) ?> Créer le compte administrateur</a>
+                </div>
+            <?php endif; ?>
         </section>
     </main>
 </body>

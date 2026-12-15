@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
-<rect x="0" y="0" width="1600" height="1200" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170">
+<rect x="0" y="0" width="1600" height="1170" fill="#ffffff"/>
 <text x="40" y="42" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="start">MLD — Gestion d'une école</text>
 <text x="40" y="64" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#64748b" font-weight="normal" text-anchor="start">Modèle logique de données (règles de passage Merise → relationnel)</text>
 <rect x="60" y="90" width="310" height="214" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
@@ -79,7 +79,6 @@
 <text x="1166" y="823" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">mot_de_passe</text>
 <text x="1166" y="847" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">role</text>
 <text x="1166" y="871" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_creation</text>
-<text x="1300" y="910" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="middle" font-style="italic">Table technique (comptes de connexion)</text>
 <rect x="1150" y="940" width="300" height="190" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
 <text x="1300.0" y="963" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14.5" fill="#334155" font-weight="bold" text-anchor="middle">ETABLISSEMENT</text>
 <text x="1166" y="991" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_etablissement</text>
@@ -88,7 +87,6 @@
 <text x="1166" y="1063" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">annee_scolaire</text>
 <text x="1166" y="1087" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">bareme</text>
 <text x="1166" y="1111" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_configuration</text>
-<text x="1300" y="1150" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="middle" font-style="italic">Table de paramétrage (ligne unique)</text>
 <line x1="370" y1="175" x2="560" y2="175" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="810" y1="200" x2="1150" y2="200" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="215" y1="304" x2="215" y2="400" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
@@ -105,14 +103,4 @@
 <text x="960" y="532" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="11.5" fill="#c2410c" font-weight="normal" text-anchor="start">#id_eleve</text>
 <text x="1312" y="330" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="11.5" fill="#c2410c" font-weight="normal" text-anchor="start">#id_matiere</text>
 <text x="727" y="686" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="11.5" fill="#c2410c" font-weight="normal" text-anchor="start">#id_eleve</text>
-<rect x="60" y="900" width="460" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="76" y="926" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Légende</text>
-<text x="76" y="952" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a"><tspan font-weight="bold" text-decoration="underline">id</tspan> : clé primaire</text>
-<text x="76" y="974" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a"><tspan fill="#c2410c" font-weight="bold">#</tspan>id : clé étrangère (vers la clé primaire référencée)</text>
-<text x="76" y="998" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start">ENSEIGNER : clé primaire composée — table de l'association [n,n].</text>
-<text x="76" y="1016" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start">(#id_enseignant, #id_matiere)</text>
-<text x="76" y="1040" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start">UTILISATEUR : table technique (comptes de connexion), hors MCD.</text>
-<text x="76" y="1064" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start">ETABLISSEMENT : table de paramétrage (ligne unique), hors MCD.</text>
-<text x="76" y="1088" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start">RATTACHER (1,1)–(0,n) : CLASSE.#id_niveau référence NIVEAU.</text>
-<text x="76" y="1112" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Les autres tables ont une clé primaire simple, soulignée en gras.</text>
 </svg>

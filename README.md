@@ -13,7 +13,7 @@ bulletins (ou relevés de notes), avec **exports PDF** et **assistant de précon
 
 | Dossier | Contenu |
 |---|---|
-| `01_Base_de_donnees/` | `gestion_ecole.sql` (création de la base, tables, contraintes, vue et données d'exemple) et `requetes_exemples.sql` (requêtes SQL commentées) |
+| `01_Base_de_donnees/` | `gestion_ecole.sql` (création de la base, tables, contraintes, vue et données d'exemple), `requetes_exemples.sql` (requêtes SQL commentées) et `repartir_de_zero.sql` (efface la démo pour une nouvelle école) |
 | `02_Application/` | Code source de l'application PHP (PHP 8 + PDO + MariaDB) |
 | `03_Diagrammes/` | MCD et MLD (Merise) |
 | `04_Rapport/` | Rapport de présentation du projet (Word et PDF) |
@@ -46,22 +46,37 @@ Prérequis : **XAMPP** (PHP 8.2+, MariaDB 10.4+) installé sur le PC.
      ```
 
 La base livrée est déjà préconfigurée en **Collège & lycée** (Complexe scolaire Les Palmiers,
-année 2026-2027, notes sur 20) avec des données de démonstration. Pour découvrir l'assistant
-de préconfiguration, ouvrir **Configuration** (compte administrateur) puis « Réinitialiser ».
+année 2026-2027, notes sur 20) avec des données de démonstration et deux comptes (voir
+« Comptes de démonstration »). Pour découvrir l'assistant de préconfiguration, ouvrir
+**Configuration** (compte administrateur) puis « Réinitialiser ».
+
+**Pour une nouvelle école ou université** : exécuter une fois
+`01_Base_de_donnees/repartir_de_zero.sql` (il efface les données de démonstration et les
+comptes ; la table `niveau` est conservée), puis ouvrir l'application : la page de connexion
+propose **Créer le compte administrateur** (première utilisation).
 
 ---
 
-## Première utilisation : la préconfiguration
+## Première utilisation : compte administrateur puis préconfiguration
 
-Au premier lancement, si aucun établissement n'est encore configuré, l'administrateur est
-accueilli par un **assistant en 4 étapes** :
+1. **Créer le compte administrateur** : tant qu'aucun compte n'existe, la page de connexion
+   affiche le bloc **« Première utilisation ? »** avec le bouton **Créer le compte
+   administrateur** (nom complet, identifiant, mot de passe et confirmation). Dès ce premier
+   compte créé, l'inscription est fermée (HTTP 403) : les autres comptes sont créés par
+   l'administrateur.
+2. **L'assistant de préconfiguration** s'ouvre alors (4 étapes) :
 
-1. **Type d'établissement** : École primaire (CP1 → CM2), Collège (6ème → 3ème), Lycée
-   (2nde → Terminale), Collège & lycée, ou Université (Licence 1 → Master 2).
-2. **Identité de l'établissement** : nom, année scolaire (ou académique) et barème des notes
-   (sur 20 ou sur 10).
-3. **Niveaux à ouvrir** : chaque niveau coché crée automatiquement sa classe (ou promotion).
-4. **Matières (ou UE) à créer** : listes proposées par défaut, à décocher ou modifier ensuite.
+   - **Type d'établissement** : École primaire (CP1 → CM2), Collège (6ème → 3ème), Lycée
+     (2nde → Terminale), Collège & lycée, ou Université (Licence 1 → Master 2).
+   - **Identité de l'établissement** : nom, année scolaire (ou académique) et barème des notes
+     (sur 20 ou sur 10).
+   - **Niveaux à ouvrir** : chaque niveau coché crée automatiquement sa classe (ou promotion).
+   - **Matières (ou UE) à créer** : listes proposées par défaut, à décocher ou modifier ensuite.
+
+3. **Ajouter les agents** : menu **Système → Utilisateurs** (administrateur). L'écran liste
+   les comptes et permet d'ajouter à tout moment un **Agent de scolarité** ou un
+   **Administrateur** (identifiant unique, mot de passe haché). Chaque agent se connecte
+   ensuite avec son propre identifiant.
 
 L'application adapte alors tout seule :
 
@@ -86,18 +101,21 @@ rechoisir un type d'établissement (les données sont alors effacées, les compt
 | Administrateur | `admin` | `admin123` |
 | Agent de scolarité | `agent` | `agent123` |
 
-Les mots de passe sont stockés **chiffrés (bcrypt)** dans la table `utilisateur`.
+Les mots de passe sont stockés **hachés (bcrypt)** dans la table `utilisateur`.
+La page de connexion n'affiche plus ces identifiants : ils sont donnés ici uniquement pour
+la démonstration.
 
 ---
 
 ## Rôles des utilisateurs
 
 - **Administrateur** : accès complet — gestion des élèves, classes, enseignants, matières,
-  notes et paiements (ajout, modification, suppression), page Configuration.
+  notes et paiements (ajout, modification, suppression), page Configuration, écran
+  **Utilisateurs** (création des comptes agents ou administrateurs).
 - **Agent de scolarité** : consultation de toute l'école ; il peut inscrire et modifier les
   élèves, saisir et modifier les notes et les paiements, consulter les bulletins et
   télécharger les PDF. Il ne gère ni les classes, ni les enseignants, ni les matières,
-  ni la configuration, et ne supprime rien.
+  ni la configuration, ni les utilisateurs, et ne supprime rien.
 
 ---
 
@@ -131,6 +149,10 @@ Les mots de passe sont stockés **chiffrés (bcrypt)** dans la table `utilisateu
   `recu-EL-2026-001-0001.pdf`) avec montant en lettres, numéro de reçu et emplacement de
   signature.
 - **Configuration** : résumé de l'établissement, contenu de la base, réinitialisation.
+- **Comptes et utilisateurs** : création du premier compte administrateur à la première
+  utilisation (inscription ouverte uniquement tant qu'aucun compte n'existe), puis écran
+  **Utilisateurs** (administrateur) pour lister les comptes et ajouter des agents de
+  scolarité ou des administrateurs à tout moment.
 
 ---
 
@@ -160,6 +182,9 @@ Les mots de passe sont stockés **chiffrés (bcrypt)** dans la table `utilisateu
     lycée, université) : seuls les niveaux de ses cycles sont proposés, le barème par défaut
     est 10 au primaire et 20 sinon, et le vocabulaire s'adapte (élève/étudiant,
     classe/promotion, matière/UE, bulletin/relevé de notes).
+12. Un compte a un identifiant unique et un mot de passe haché. Le premier compte
+    (administrateur) est créé à la première utilisation ; l'inscription est ensuite fermée
+    et seuls les administrateurs créent de nouveaux comptes (agent ou administrateur).
 
 ---
 
@@ -167,6 +192,9 @@ Les mots de passe sont stockés **chiffrés (bcrypt)** dans la table `utilisateu
 
 - Requêtes SQL **préparées** (PDO) contre les injections SQL.
 - Mots de passe **hachés** avec `password_hash()` (bcrypt) et vérifiés avec `password_verify()`.
+- **Création de compte contrôlée** : `inscription.php` n'est accessible que tant qu'aucun
+  compte n'existe (ensuite HTTP 403 « Création de compte fermée ») ; l'écran `utilisateurs.php`
+  est réservé à l'administrateur (GET et POST) et n'accepte que les rôles agent ou admin.
 - **Jeton CSRF** vérifié sur tous les formulaires POST.
 - Échappement HTML systématique (`htmlspecialchars`) contre les injections XSS.
 - Contrôle des **rôles** côté serveur (administrateur / agent de scolarité).
