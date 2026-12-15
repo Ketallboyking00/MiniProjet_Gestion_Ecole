@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1190" viewBox="0 0 1600 1190">
+<rect x="0" y="0" width="1600" height="1190" fill="#ffffff"/>
+<text x="40" y="42" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="start">MCD — Gestion d'une école</text>
+<text x="40" y="64" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#64748b" font-weight="normal" text-anchor="start">Modèle conceptuel de données (méthode Merise)</text>
+<g transform="translate(0,40)">
+<rect x="40" y="60" width="330" height="222" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M50,60 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="205.0" y="86" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">ENSEIGNANT</text>
+<text x="56" y="117" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_enseignant</text>
+<text x="56" y="141" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">matricule</text>
+<text x="56" y="165" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">nom</text>
+<text x="56" y="189" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">prenom</text>
+<text x="56" y="213" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">telephone</text>
+<text x="56" y="237" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">specialite</text>
+<text x="56" y="261" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_embauche</text>
+<rect x="600" y="60" width="330" height="150" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M610,60 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="765.0" y="86" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">MATIERE</text>
+<text x="616" y="117" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_matiere</text>
+<text x="616" y="141" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">code</text>
+<text x="616" y="165" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">libelle</text>
+<text x="616" y="189" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">coefficient</text>
+<rect x="1150" y="60" width="330" height="150" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M1160,60 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="1315.0" y="86" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">NOTE</text>
+<text x="1166" y="117" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_note</text>
+<text x="1166" y="141" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">type_evaluation</text>
+<text x="1166" y="165" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">valeur</text>
+<text x="1166" y="189" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_evaluation</text>
+<rect x="40" y="420" width="330" height="174" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M50,420 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="205.0" y="446" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">CLASSE</text>
+<text x="56" y="477" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_classe</text>
+<text x="56" y="501" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">code</text>
+<text x="56" y="525" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">libelle</text>
+<text x="56" y="549" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">annee_scolaire</text>
+<text x="56" y="573" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">capacite</text>
+<rect x="600" y="420" width="330" height="246" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M610,420 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="765.0" y="446" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">ELEVE</text>
+<text x="616" y="477" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_eleve</text>
+<text x="616" y="501" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">matricule</text>
+<text x="616" y="525" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">nom</text>
+<text x="616" y="549" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">prenom</text>
+<text x="616" y="573" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_naissance</text>
+<text x="616" y="597" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">sexe</text>
+<text x="616" y="621" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">telephone</text>
+<text x="616" y="645" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_inscription</text>
+<rect x="1150" y="520" width="330" height="150" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M1160,520 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="1315.0" y="546" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">PAIEMENT</text>
+<text x="1166" y="577" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_paiement</text>
+<text x="1166" y="601" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">type_frais</text>
+<text x="1166" y="625" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">montant</text>
+<text x="1166" y="649" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">date_paiement</text>
+<rect x="40" y="700" width="330" height="174" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<path d="M50,700 h310 a10,10 0 0 1 10,10 v30 h-330 v-30 a10,10 0 0 1 10,-10 z" fill="#1d4ed8"/>
+<text x="205.0" y="726" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">NIVEAU</text>
+<text x="56" y="757" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="bold" text-anchor="start" text-decoration="underline">id_niveau</text>
+<text x="56" y="781" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">code</text>
+<text x="56" y="805" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">libelle</text>
+<text x="56" y="829" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">cycle</text>
+<text x="56" y="853" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start">ordre</text>
+<rect x="145" y="330" width="120" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="205.0" y="357.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">TITULAIRE</text>
+<line x1="205" y1="282" x2="205" y2="330" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="205" y1="374" x2="205" y2="420" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="215" y="318" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="215" y="410" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,1)</text>
+<rect x="145" y="625" width="120" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="205.0" y="652.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">RATTACHER</text>
+<line x1="205" y1="594" x2="205" y2="625" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="205" y1="669" x2="205" y2="700" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="215" y="616" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
+<text x="215" y="694" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<rect x="425" y="500" width="120" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="485.0" y="527.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">APPARTENIR</text>
+<line x1="370" y1="522" x2="425" y2="522" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="545" y1="522" x2="600" y2="522" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="376" y="512" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="551" y="512" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
+<rect x="430" y="110" width="110" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="485.0" y="137.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">ENSEIGNER</text>
+<line x1="370" y1="132" x2="430" y2="132" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="540" y1="132" x2="600" y2="132" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="376" y="122" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="546" y="122" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<rect x="980" y="113" width="110" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1035.0" y="140.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">CONCERNER</text>
+<line x1="930" y1="135" x2="980" y2="135" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1090" y1="135" x2="1150" y2="135" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="936" y="125" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="1096" y="125" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
+<rect x="985" y="448" width="115" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1042.5" y="475.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">RECEVOIR</text>
+<line x1="930" y1="470" x2="985" y2="470" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="1100,470 1315,470 1315,210" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="936" y="460" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="1325" y="240" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
+<rect x="985" y="568" width="105" height="44" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1037.5" y="595.0" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="middle">PAYER</text>
+<line x1="930" y1="590" x2="985" y2="590" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1090" y1="590" x2="1150" y2="590" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+<text x="936" y="580" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(0,n)</text>
+<text x="1096" y="580" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#9a3412" font-weight="bold" text-anchor="start">(1,1)</text>
+<rect x="40" y="910" width="560" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Légende</text>
+<rect x="56" y="946" width="54" height="22" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<path d="M61,946 h44 a5,5 0 0 1 5,5 v5 h-54 v-5 a5,5 0 0 1 5,-5 z" fill="#1d4ed8"/>
+<text x="120" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Entité</text>
+<rect x="190" y="946" width="44" height="22" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+<text x="242" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Association</text>
+<text x="340" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#9a3412" font-weight="bold" text-anchor="start">(x,y)</text>
+<text x="380" y="962" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">Cardinalité</text>
+<text x="56" y="992" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start">id_… souligné : identifiant de l'entité</text>
+<text x="56" y="1014" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Aucune association n'est porteuse de données : toutes les</text>
+<text x="56" y="1031" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">propriétés appartiennent aux entités.</text>
+<text x="56" y="1053" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">ENSEIGNER est une association [n,n] : elle devient la table</text>
+<text x="56" y="1070" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">ENSEIGNER (#id_enseignant, #id_matiere) dans le MLD.</text>
+<text x="56" y="1091" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RATTACHER (1,1)–(0,n) devient la clé étrangère #id_niveau dans CLASSE.</text>
+<text x="56" y="1108" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">UTILISATEUR et ETABLISSEMENT : tables techniques, hors MCD.</text>
+<rect x="630" y="910" width="520" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="646" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Notes de lecture</text>
+<text x="646" y="958" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">TITULAIRE : un enseignant peut être titulaire de plusieurs classes (0,n) ;</text>
+<text x="646" y="975" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">une classe a au plus un titulaire, facultatif (0,1).</text>
+<text x="646" y="998" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RATTACHER : une classe appartient à un seul niveau (1,1) ; un niveau</text>
+<text x="646" y="1015" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">regroupe 0 à n classes (0,n).</text>
+<text x="646" y="1038" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">APPARTENIR : un élève appartient à une seule classe (1,1) ; une classe</text>
+<text x="646" y="1055" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">accueille 0 à n élèves, dans la limite de sa capacité.</text>
+<text x="646" y="1078" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">RECEVOIR, CONCERNER, PAYER : une note et un paiement concernent</text>
+<text x="646" y="1095" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">exactement un élève ; une note porte sur une seule matière.</text>
+<rect x="1170" y="910" width="390" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1186" y="934" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="13.5" fill="#0f172a" font-weight="bold" text-anchor="start">Paramétrage (hors MCD)</text>
+<text x="1186" y="958" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">La table ETABLISSEMENT (une seule ligne) fixe le nom,</text>
+<text x="1186" y="975" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">le type (primaire, collège, lycée, collège &amp; lycée,</text>
+<text x="1186" y="992" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">université), l'année et le barème (10 ou 20).</text>
+<text x="1186" y="1015" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Le cycle de chaque niveau (colonne cycle) est l'un de :</text>
+<text x="1186" y="1032" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">primaire, collège, lycée, université.</text>
+<text x="1186" y="1055" font-family="'Segoe UI', 'Calibri', Arial, sans-serif" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start">Aucune clé étrangère : table de paramétrage de l'application.</text>
+</g>
+</svg>
