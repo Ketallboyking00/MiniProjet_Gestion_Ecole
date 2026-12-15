@@ -374,7 +374,7 @@ function page_configuration_requise(): void
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>Configuration requise — ' . e(NOM_APPLICATION) . '</title>'
-        . '<link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script></head>'
+        . '<link rel="stylesheet" href="assets/style.css">' . amorce_theme() . '<script src="assets/app.js" defer></script></head>'
         . '<body class="page-centree"><main class="carte-message">'
         . '<div class="marque-icone">' . icone('ecole', 26) . '</div>'
         . '<h1>Application en cours de configuration</h1>'

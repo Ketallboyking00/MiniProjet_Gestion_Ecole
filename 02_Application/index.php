@@ -32,6 +32,35 @@ $stats_paiements = $pdo->query("
     FROM paiement
 ")->fetch();
 
+// --- Graphique : paiements par type de frais ---
+$paiements_par_type = $pdo->query('
+    SELECT type_frais, SUM(montant) AS total
+    FROM paiement
+    GROUP BY type_frais
+    ORDER BY total DESC
+')->fetchAll();
+$total_par_type = 0.0;
+foreach ($paiements_par_type as $pt) {
+    $total_par_type += (float) $pt['total'];
+}
+$couleurs_frais = [
+    'inscription' => '#6366f1',
+    'scolarite'   => '#0ea5e9',
+    'cantine'     => '#f59e0b',
+    'transport'   => '#10b981',
+    'autre'       => '#a855f7',
+];
+
+// --- Graphique : moyenne générale par classe ---
+$moyennes_classes = $pdo->query('
+    SELECT c.libelle, c.code, ROUND(AVG(v.moyenne_generale), 2) AS moyenne, COUNT(*) AS effectif
+    FROM v_moyennes_eleves v
+    JOIN classe c ON c.id_classe = v.id_classe
+    WHERE v.nb_notes > 0
+    GROUP BY c.id_classe, c.libelle, c.code
+    ORDER BY c.code
+')->fetchAll();
+
 // --- Effectif et taux de remplissage de chaque classe ---
 $effectifs = $pdo->query('
     SELECT c.id_classe, c.code, c.libelle, niv.libelle AS niveau_libelle, c.annee_scolaire, c.capacite,
@@ -161,6 +190,87 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="icone-stat violet"><?= icone('paiement', 21) ?></div>
     </div>
+</div>
+
+<div class="grille-2 grille-graphiques">
+    <section class="panneau">
+        <div class="panneau-entete">
+            <h2>Paiements par type de frais</h2>
+            <a href="paiements.php" class="bouton bouton-secondaire bouton-petit">Voir les paiements</a>
+        </div>
+        <div class="panneau-corps">
+            <?php if ($total_par_type > 0): ?>
+                <div class="graphique-donut">
+                    <div class="donut-enveloppe" role="img" aria-label="Répartition des paiements par type de frais">
+                        <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
+                            <circle class="donut-fond" cx="21" cy="21" r="15.9155"></circle>
+                            <?php $cumul = 0; ?>
+                            <?php foreach ($paiements_par_type as $pt): ?>
+                                <?php
+                                $total_pt = (float) $pt['total'];
+                                $part = $total_pt / $total_par_type * 100;
+                                $longueur = max($part - 1.2, 0.6);
+                                ?>
+                                <circle class="donut-seg" cx="21" cy="21" r="15.9155" pathLength="100"
+                                        stroke="<?= e($couleurs_frais[$pt['type_frais']] ?? '#64748b') ?>"
+                                        stroke-dasharray="<?= number_format($longueur, 2, '.', '') ?> <?= number_format(100 - $longueur, 2, '.', '') ?>"
+                                        stroke-dashoffset="<?= number_format(-$cumul, 2, '.', '') ?>"></circle>
+                                <?php $cumul += $part; ?>
+                            <?php endforeach; ?>
+                        </svg>
+                        <div class="donut-centre">
+                            <strong><?= e(number_format($total_par_type, 0, ',', ' ')) ?></strong>
+                            <small>FCFA encaissés</small>
+                        </div>
+                    </div>
+                    <ul class="legende-donut">
+                        <?php foreach ($paiements_par_type as $pt): ?>
+                            <?php
+                            $total_pt = (float) $pt['total'];
+                            $part = $total_pt / $total_par_type * 100;
+                            ?>
+                            <li>
+                                <span class="pastille" style="background: <?= e($couleurs_frais[$pt['type_frais']] ?? '#64748b') ?>"></span>
+                                <span class="legende-nom"><?= e(libelle_type_frais($pt['type_frais'])) ?></span>
+                                <span class="legende-valeur"><?= e(format_montant($total_pt)) ?></span>
+                                <span class="legende-part"><?= e(number_format($part, 1, ',', ' ')) ?> %</span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php else: ?>
+                <div class="etat-vide"><?= icone('paiement', 26) ?><span>Aucun paiement enregistré.</span></div>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <section class="panneau">
+        <div class="panneau-entete">
+            <h2>Moyenne par <?= e(vocab('classe')) ?></h2>
+            <a href="bulletins.php" class="bouton bouton-secondaire bouton-petit">Voir les <?= e(vocab('bulletins')) ?></a>
+        </div>
+        <div class="panneau-corps">
+            <?php if ($moyennes_classes): ?>
+                <div class="barres-moyennes" role="img" aria-label="Moyenne générale par <?= e(vocab('classe')) ?> sur <?= $bareme ?>">
+                    <?php foreach ($moyennes_classes as $mc): ?>
+                        <?php
+                        $moy = (float) $mc['moyenne'];
+                        $hauteur = min(100, max(4, $moy / $bareme * 100));
+                        ?>
+                        <div class="colonne-moyenne" title="<?= e($mc['libelle']) ?> : <?= e(format_note($moy)) ?> / <?= $bareme ?> (<?= (int) $mc['effectif'] ?> <?= e(vocab('eleves')) ?>)">
+                            <span class="colonne-valeur"><?= e(format_note($moy)) ?></span>
+                            <div class="barre-moyenne-piste">
+                                <div class="barre-moyenne-remplissage <?= e(str_replace('badge-', 'barre-', classe_note($moy))) ?>" style="height: <?= number_format($hauteur, 1, '.', '') ?>%"></div>
+                            </div>
+                            <span class="colonne-etiquette"><?= e($mc['libelle']) ?></span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php else: ?>
+                <div class="etat-vide"><?= icone('bulletin', 26) ?><span>Aucune moyenne disponible : aucune note n'a encore été saisie.</span></div>
+            <?php endif; ?>
+        </div>
+    </section>
 </div>
 
 <div class="grille-2">

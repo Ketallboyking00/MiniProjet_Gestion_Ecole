@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <?= amorce_theme() ?>
     <script src="assets/app.js" defer></script>
 </head>
 <body class="page-connexion">

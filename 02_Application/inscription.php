@@ -15,6 +15,7 @@ if (nombre_utilisateurs() > 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Création de compte fermée — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <?= amorce_theme() ?>
     <script src="assets/app.js" defer></script>
 </head>
 <body class="page-centree">
@@ -81,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Créer le compte administrateur — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <?= amorce_theme() ?>
     <script src="assets/app.js" defer></script>
 </head>
 <body class="page-connexion">

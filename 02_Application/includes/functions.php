@@ -360,3 +360,16 @@ function appreciation_matiere(float $moyenne, ?int $maximum = null): string
     }
     return 'Très insuffisant';
 }
+
+// ---------- Apparence (thème clair / sombre, menu replié) ----------
+
+// Petit script placé dans <head> : applique le thème et la largeur du menu
+// avant l'affichage pour éviter tout clignotement.
+function amorce_theme(): string
+{
+    return '<script>(function(){try{var h=document.documentElement;'
+        . 'var t=localStorage.getItem("scolaris-theme");'
+        . 'if(t==="sombre"||(t===null&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){h.setAttribute("data-theme","sombre");}'
+        . 'if(localStorage.getItem("scolaris-barre")==="reduite"){h.setAttribute("data-barre","reduite");}'
+        . '}catch(e){}})();</script>';
+}

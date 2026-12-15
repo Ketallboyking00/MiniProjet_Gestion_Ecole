@@ -33,25 +33,31 @@ if (est_admin()) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titre_page) ?> — <?= e(NOM_APPLICATION) ?></title>
     <link rel="stylesheet" href="assets/style.css">
+    <?= amorce_theme() ?>
     <script src="assets/app.js" defer></script>
 </head>
 <body>
 <div class="application">
     <aside class="barre-laterale">
-        <a href="index.php" class="marque">
-            <span class="marque-icone"><?= icone('ecole', 22) ?></span>
-            <span class="marque-texte">
-                <strong><?= e(NOM_APPLICATION) ?></strong>
-                <small><?= e(vocab('gestion')) ?></small>
-            </span>
-        </a>
+        <div class="barre-haut">
+            <a href="index.php" class="marque" title="<?= e(NOM_APPLICATION) ?>">
+                <span class="marque-icone"><?= icone('ecole', 22) ?></span>
+                <span class="marque-texte">
+                    <strong><?= e(NOM_APPLICATION) ?></strong>
+                    <small><?= e(vocab('gestion')) ?></small>
+                </span>
+            </a>
+            <button type="button" class="bascule-barre" aria-label="Réduire ou agrandir le menu" title="Réduire ou agrandir le menu">
+                <?= icone('chevron', 15) ?>
+            </button>
+        </div>
 
         <nav class="navigation" aria-label="Navigation principale">
             <?php foreach ($groupes_nav as $titre_groupe => $elements): ?>
                 <div class="nav-groupe">
                     <span class="nav-titre"><?= e($titre_groupe) ?></span>
                     <?php foreach ($elements as $element): ?>
-                        <a href="<?= e($element['fichier']) ?>" class="lien-nav<?= $page_active === $element['cle'] ? ' actif' : '' ?>">
+                        <a href="<?= e($element['fichier']) ?>" class="lien-nav<?= $page_active === $element['cle'] ? ' actif' : '' ?>" title="<?= e($element['libelle']) ?>">
                             <?= icone($element['icone'], 18) ?><span><?= e($element['libelle']) ?></span>
                         </a>
                     <?php endforeach; ?>
@@ -67,7 +73,7 @@ if (est_admin()) {
                     <small><?= ($u['role'] ?? '') === 'admin' ? 'Administrateur' : 'Agent de scolarité' ?></small>
                 </span>
             </div>
-            <a href="logout.php" class="lien-nav lien-deconnexion"><?= icone('deconnexion', 18) ?><span>Déconnexion</span></a>
+            <a href="logout.php" class="lien-nav lien-deconnexion" title="Déconnexion"><?= icone('deconnexion', 18) ?><span>Déconnexion</span></a>
         </div>
     </aside>
 
@@ -77,28 +83,39 @@ if (est_admin()) {
                 <h1><?= e($titre_page) ?></h1>
                 <?php if ($sous_titre !== ''): ?><p class="sous-titre"><?= e($sous_titre) ?></p><?php endif; ?>
             </div>
-            <?php if ($etab !== null): ?>
-                <?php if (est_admin()): ?>
-                    <a href="configuration.php" class="etab-chip" title="Voir la configuration de l'établissement">
-                <?php else: ?>
-                    <div class="etab-chip">
+            <div class="entete-outils">
+                <button type="button" class="bascule-theme" aria-label="Changer de thème (clair ou sombre)" title="Thème clair / sombre">
+                    <span class="bascule-icone bascule-lune"><?= icone('lune', 17) ?></span>
+                    <span class="bascule-icone bascule-soleil"><?= icone('soleil', 17) ?></span>
+                </button>
+                <?php if ($etab !== null): ?>
+                    <?php if (est_admin()): ?>
+                        <a href="configuration.php" class="etab-chip" title="Voir la configuration de l'établissement">
+                    <?php else: ?>
+                        <div class="etab-chip">
+                    <?php endif; ?>
+                        <span class="etab-chip-icone"><?= icone('ecole', 17) ?></span>
+                        <span class="etab-chip-texte">
+                            <strong><?= e($etab['nom']) ?></strong>
+                            <small><?= e(libelle_type_etablissement($etab['type_etablissement'])) ?> · <?= e($etab['annee_scolaire']) ?></small>
+                        </span>
+                    <?php if (est_admin()): ?>
+                        </a>
+                    <?php else: ?>
+                        </div>
+                    <?php endif; ?>
                 <?php endif; ?>
-                    <span class="etab-chip-icone"><?= icone('ecole', 17) ?></span>
-                    <span class="etab-chip-texte">
-                        <strong><?= e($etab['nom']) ?></strong>
-                        <small><?= e(libelle_type_etablissement($etab['type_etablissement'])) ?> · <?= e($etab['annee_scolaire']) ?></small>
-                    </span>
-                <?php if (est_admin()): ?>
-                    </a>
-                <?php else: ?>
-                    </div>
-                <?php endif; ?>
-            <?php endif; ?>
+            </div>
         </header>
 
-        <?php foreach (recuperer_flash() as $message): ?>
-            <div class="alerte alerte-<?= e($message['type']) ?>">
-                <?= icone($message['type'] === 'succes' ? 'check' : 'alerte', 18) ?>
-                <span><?= e($message['message']) ?></span>
+        <?php $messages_flash = recuperer_flash(); ?>
+        <?php if ($messages_flash): ?>
+            <div class="toasts" aria-live="polite">
+                <?php foreach ($messages_flash as $message): ?>
+                    <div class="alerte alerte-<?= e($message['type']) ?> alerte-flash">
+                        <?= icone($message['type'] === 'succes' ? 'check' : 'alerte', 18) ?>
+                        <span><?= e($message['message']) ?></span>
+                    </div>
+                <?php endforeach; ?>
             </div>
-        <?php endforeach; ?>
+        <?php endif; ?>
