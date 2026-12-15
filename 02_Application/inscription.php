@@ -22,7 +22,7 @@ if (nombre_utilisateurs() > 0) {
     <main class="carte-message">
         <span class="marque-icone"><?= icone('ecole', 26) ?></span>
         <h1>Création de compte fermée</h1>
-        <p>Un compte administrateur existe déjà sur cette installation. Les nouveaux comptes sont créés par l'administrateur depuis l'écran « Utilisateurs ».</p>
+        <p>Un compte administrateur existe déjà sur cette installation. Vous souhaitez un compte (agent de scolarité ou administrateur)&nbsp;? Demandez à l'administrateur de votre établissement de le créer depuis l'écran « Utilisateurs ».</p>
         <a href="login.php" class="bouton bouton-primaire"><?= icone('cadenas', 16) ?> Aller à la connexion</a>
     </main>
 </body>

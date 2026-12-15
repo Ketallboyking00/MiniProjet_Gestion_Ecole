@@ -90,6 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p><strong>Première utilisation ?</strong> Aucun compte n'existe encore sur cette installation.</p>
                     <a href="inscription.php" class="bouton bouton-secondaire"><?= icone('plus', 15) ?> Créer le compte administrateur</a>
                 </div>
+            <?php else: ?>
+                <div class="connexion-separation" aria-hidden="true"><span>ou</span></div>
+                <a href="inscription.php" class="bouton bouton-secondaire"><?= icone('plus', 16) ?> Créer un compte</a>
             <?php endif; ?>
         </section>
     </main>

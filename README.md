@@ -62,8 +62,9 @@ propose **Créer le compte administrateur** (première utilisation).
 1. **Créer le compte administrateur** : tant qu'aucun compte n'existe, la page de connexion
    affiche le bloc **« Première utilisation ? »** avec le bouton **Créer le compte
    administrateur** (nom complet, identifiant, mot de passe et confirmation). Dès ce premier
-   compte créé, l'inscription est fermée (HTTP 403) : les autres comptes sont créés par
-   l'administrateur.
+   compte créé, l'inscription est fermée (HTTP 403) : la page de connexion garde un bouton
+   **Créer un compte** qui explique que les autres comptes sont créés par l'administrateur
+   (menu Système → Utilisateurs).
 2. **L'assistant de préconfiguration** s'ouvre alors (4 étapes) :
 
    - **Type d'établissement** : École primaire (CP1 → CM2), Collège (6ème → 3ème), Lycée

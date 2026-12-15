@@ -667,6 +667,10 @@ body.page-connexion {
 .connexion-lien { margin-top: 14px; text-align: center; font-size: 13px; color: var(--slate-500); }
 .connexion-lien a { color: var(--indigo-700); font-weight: 700; text-decoration: none; }
 .connexion-lien a:hover { text-decoration: underline; }
+.connexion-separation { display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; color: var(--slate-400); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.connexion-separation::before, .connexion-separation::after { content: ""; flex: 1; height: 1px; background: #e6eaf3; }
+html[data-theme="sombre"] .connexion-separation::before,
+html[data-theme="sombre"] .connexion-separation::after { background: #2a3554; }
 
 /* ---------- Bloc « aucun élément » ---------- */
 .etat-vide {
